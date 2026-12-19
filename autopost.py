@@ -59,11 +59,9 @@ def parse_feed(xml_bytes):
 
 
 def build_message(item):
-    parts = ["🔴 <b>%s</b>" % html.escape(item["title"])]
-    if item["summary"]:
-        parts.append(html.escape(item["summary"]))
-    parts.append("👉 পুরো খবর: " + html.escape(item["link"]))
-    return "\n\n".join(parts)
+    title = html.escape(item["title"])
+    link = html.escape(item["link"], quote=True)
+    return '🔴 <b>%s</b>\n\n👉 <a href="%s">পুরো খবর পড়ুন</a>' % (title, link)
 
 
 def send(text):
